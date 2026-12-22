@@ -1,13 +1,16 @@
+import { Cursor } from './components/Cursor'
+import { Lightbox } from './components/Lightbox'
 import Modelo1 from './models/Modelo1'
 import Modelo2 from './models/Modelo2'
 import Modelo3 from './models/Modelo3'
 import './models/switcher.css'
 
-// Tres propuestas de portafolio para comparar. Se elige con ?modelo=1|2|3 en la URL.
+// Propuestas de portafolio para comparar. Se elige con ?modelo=1|2|3 en la URL.
+// El 1 es el aprobado por la clienta; el 2 y el 3 son variantes con carpetas transparentes.
 const MODELS = [
   { id: '1', name: 'Collage', View: Modelo1 },
-  { id: '2', name: 'Hoja de contactos', View: Modelo2 },
-  { id: '3', name: 'Seis identidades', View: Modelo3 },
+  { id: '2', name: 'Carpetas', View: Modelo2 },
+  { id: '3', name: 'Archivero', View: Modelo3 },
 ]
 
 function currentModel() {
@@ -22,6 +25,8 @@ export default function App() {
   return (
     <>
       <View />
+      <Lightbox />
+      <Cursor />
       <nav className="switcher" aria-label="Elegir modelo de portafolio">
         <span className="switcher__label">Modelo</span>
         {MODELS.map((m) => (

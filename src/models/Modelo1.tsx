@@ -160,7 +160,7 @@ export default function Modelo1() {
                   ))}
                 </ul>
               </div>
-              <div className="case__collage">
+              <div className="case__collage" data-gallery>
                 {job.pieces.map((piece, i) => (
                   <PieceView piece={piece} i={i + idx} key={piece.img} />
                 ))}
@@ -180,7 +180,7 @@ export default function Modelo1() {
             {photoProjects.map((proj) => (
               <article className={`series series--${proj.id}`} key={proj.id} aria-labelledby={`${proj.id}-t`}>
                 <h3 id={`${proj.id}-t`}>{proj.title}</h3>
-                <div className="series__grid">
+                <div className="series__grid" data-gallery>
                   {proj.photos.map((ph, i) => (
                     <Shot name={ph} alt={`${proj.title}, foto ${i + 1}`} key={ph} />
                   ))}
