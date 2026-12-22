@@ -1,73 +1,34 @@
-// Modelo 2 · Hoja de contactos
-// El portafolio como la hoja de contactos de una fotógrafa: tiras de película sobre papel,
-// cuadros numerados y marcas de lápiz graso que señalan lo mejor.
-import type { ReactNode } from 'react'
+// Modelo 2 · Carpetas
+// Fondo negro y un archivo de carpetas transparentes: una por marca, con sus piezas asomando.
+// Al hacer clic en una carpeta se abre la ficha del proyecto con todas las piezas.
+import { useRef, useState } from 'react'
+import { Folder, type FolderItem, type Tint } from '../components/Folder'
 import { Shot } from '../components/Shot'
-import {
-  certifications,
-  contact,
-  education,
-  expertise,
-  intro,
-  jobs,
-  languages,
-  person,
-  photoProjects,
-  tools,
-} from '../data'
+import { contact, expertise, intro, jobs, languages, person, photoProjects, tools, type Job } from '../data'
 import './modelo2.css'
 
-type Frame = { img: string; alt: string }
+const NEUTRAL: Tint = { ground: '#2a2a2a', ink: '#f2f2f2', accent: '#8a8a8a' }
 
-// Círculo de lápiz graso dibujado a mano alrededor de un cuadro.
-function Circle() {
-  return (
-    <svg className="m2-circle" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M104 8C46 6 8 34 9 80c1 44 44 72 98 70 54-2 86-34 84-74C189 34 150 9 96 12 70 13 52 20 40 30" />
-    </svg>
-  )
-}
+// Lo mejor de cada marca, para la carpeta de la portada.
+const HERO_ITEMS: FolderItem[] = jobs.map((j) => {
+  const p = j.pieces.find((x) => x.frame === 'polaroid') ?? j.pieces[0]
+  return { img: p.img, alt: p.alt, brand: j.company, tint: j.brand }
+})
 
-function Strip({
-  frames,
-  start = 1,
-  pick,
-  label,
-}: {
-  frames: Frame[]
-  start?: number
-  pick?: number
-  label?: ReactNode
-}) {
-  return (
-    <div className="m2-strip">
-      <div className="m2-strip__frames">
-        {frames.map((f, i) => (
-          <figure className="m2-frame" key={f.img}>
-            <span className="m2-frame__img">
-              <Shot name={f.img} alt={f.alt} />
-            </span>
-            <span className="m2-frame__n" aria-hidden="true">
-              {start + i}
-              {i % 2 ? 'A' : ''}
-            </span>
-            {pick === i && <Circle />}
-          </figure>
-        ))}
-      </div>
-      {label && <p className="m2-strip__edge">{label}</p>}
-    </div>
-  )
+function year(job: Job) {
+  const a = job.start.slice(0, 4)
+  const b = job.end ? job.end.slice(0, 4) : 'hoy'
+  return a === b ? a : `${a} – ${b}`
 }
 
 export default function Modelo2() {
-  const heroFrames: Frame[] = [
-    { img: 'solista-1', alt: 'Frickies en concierto, guitarra en mano' },
-    { img: 'artistas-1', alt: 'Artista tocando guitarra bajo luz roja' },
-    { img: 'solista-2', alt: 'Frickies cantando al micrófono' },
-    { img: 'artistas-3', alt: 'Banda en escena' },
-    { img: 'solista-3', alt: 'Frickies de perfil con guitarra' },
-  ]
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState<Job | null>(null)
+
+  function show(job: Job) {
+    setOpen(job)
+    dialog.current?.showModal()
+  }
 
   return (
     <div className="m2">
@@ -80,166 +41,110 @@ export default function Modelo2() {
           {person.short}
         </a>
         <nav aria-label="Secciones">
-          <a href="#m2-trabajo">Trabajo</a>
-          <a href="#m2-fotos">Fotografía</a>
-          <a href="#m2-ficha">Ficha</a>
+          <a href="#m2-archivo">Proyectos</a>
+          <a href="#m2-foto">Fotografía</a>
           <a href="#m2-contacto">Contacto</a>
         </nav>
       </header>
 
       <main id="m2-main">
+        {/* ——— Portada ——— */}
         <section className="m2-hero" id="m2-top" aria-labelledby="m2-name">
-          <div className="m2-wrap m2-hero__text">
-            <h1 id="m2-name" className="m2-name">
-              <span>Ariana Ghire</span>
-              <span>Gago Coronel</span>
+          <div className="m2-hero__text">
+            <p className="m2-kicker">Portafolio 2026</p>
+            <h1 id="m2-name">
+              Ghire
+              <br />
+              Gago
             </h1>
-            <div className="m2-hero__aside">
-              <p className="m2-lede">
-                Lead designer y diseñadora gráfica en Lima. Dirijo branding y campañas para marcas de Perú, Italia y
-                Estados Unidos, y fotografío música en vivo.
-              </p>
-              <div className="m2-actions">
-                <a className="m2-btn" href={`mailto:${contact.email}`}>
-                  Escríbeme
-                </a>
-                <a className="m2-link" href={contact.linkedin} target="_blank" rel="noreferrer">
-                  LinkedIn
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="m2-hero__strip">
-            <Strip frames={heroFrames} start={12} pick={2} label="GG 400  LIMA 2026  SAFETY FILM" />
-            <p className="m2-note m2-note--hero" aria-hidden="true">
-              esta
+            <p className="m2-lede">
+              {person.title} en {person.city}. Branding, campañas para redes y fotografía para marcas de Perú, Italia
+              y Estados Unidos.
             </p>
+            <a className="m2-btn" href="#m2-archivo">
+              Abrir el archivo
+            </a>
           </div>
+          <Folder className="m2-hero__folder" items={HERO_ITEMS} tab="Selección 2024 – 2026" tint={NEUTRAL} brand="Ghire Gago">
+            <p className="m2-front__big">6 marcas · 3 países</p>
+            <p className="m2-front__small">Pasa el cursor por las piezas</p>
+          </Folder>
         </section>
 
-        <section className="m2-wrap m2-work" id="m2-trabajo" aria-labelledby="m2-work-t">
-          <div className="m2-section-head">
-            <h2 id="m2-work-t">Trabajo</h2>
-            <p className="m2-note">6 marcas, de 2024 a hoy</p>
+        {/* ——— Archivo de proyectos ——— */}
+        <section className="m2-archive" id="m2-archivo" aria-labelledby="m2-archive-t">
+          <div className="m2-sec-head">
+            <h2 id="m2-archive-t">Archivo de proyectos</h2>
+            <p>Cada carpeta es una marca. Ábrela para ver el proyecto completo.</p>
           </div>
 
-          {jobs.map((job, idx) => (
-            <article className="m2-roll" key={job.id} aria-labelledby={`m2-${job.id}`}>
-              <header className="m2-roll__head">
-                <p className="m2-roll__n">Rollo {String(jobs.length - idx).padStart(2, '0')}</p>
-                <h3 id={`m2-${job.id}`}>{job.company}</h3>
-                <p className="m2-roll__meta">
-                  {job.roles.map((r) => (
-                    <span key={r.title}>
-                      {r.title}, {r.period}
+          <ul className="m2-grid">
+            {jobs.map((job, i) => (
+              <li key={job.id}>
+                {/* Toda la tarjeta abre la ficha con el mouse; el botón de abajo es el acceso con teclado */}
+                <article className="m2-card" onClick={() => show(job)} aria-label={job.company}>
+                  <Folder
+                    items={job.pieces.map((p) => ({ img: p.img, alt: p.alt }))}
+                    tab={`${String(i + 1).padStart(2, '0')} · ${year(job)}`}
+                    tint={job.brand}
+                    brand={job.company}
+                  >
+                    <span className="m2-front__name">{job.company}</span>
+                    <span className="m2-front__role">{job.role}</span>
+                  </Folder>
+                  <div className="m2-card__foot">
+                    <span>
+                      {job.where} · {job.mode}
                     </span>
-                  ))}
-                  <span>
-                    {job.where}, {job.mode.toLowerCase()}
-                  </span>
-                </p>
-              </header>
-
-              <Strip frames={job.pieces} start={1} pick={job.results.length ? 0 : undefined} />
-
-              <div className="m2-roll__body">
-                <ul>
-                  {job.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                {job.results.length > 0 && (
-                  <ul className="m2-results" aria-label="Resultados">
-                    {job.results.map((r) => (
-                      <li key={r.label}>
-                        <strong>{r.value}</strong> {r.label}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <section className="m2-darkroom" id="m2-fotos" aria-labelledby="m2-photo-t">
-          <div className="m2-wrap">
-            <div className="m2-section-head">
-              <h2 id="m2-photo-t">Fotografía</h2>
-              <p className="m2-note">proyectos personales</p>
-            </div>
-            {photoProjects.map((proj) => (
-              <article className="m2-sheet" key={proj.id} aria-labelledby={`m2-${proj.id}`}>
-                <div className="m2-sheet__head">
-                  <h3 id={`m2-${proj.id}`}>{proj.title}</h3>
-                  <p>{proj.note}</p>
-                </div>
-                <div className={`m2-sheet__grid m2-sheet__grid--${proj.photos.length}`}>
-                  {proj.photos.map((ph, i) => (
-                    <figure className="m2-frame" key={ph}>
-                      <span className="m2-frame__img">
-                        <Shot name={ph} alt={`${proj.title}, foto ${i + 1}`} />
-                      </span>
-                      <span className="m2-frame__n" aria-hidden="true">
-                        {i + 1}
-                      </span>
-                      {i === 0 && (
-                        <span className="m2-star" aria-hidden="true">
-                          ★
-                        </span>
-                      )}
-                    </figure>
-                  ))}
-                </div>
-              </article>
+                    <button type="button" className="m2-card__open" aria-haspopup="dialog">
+                      Abrir proyecto <span aria-hidden="true">↗</span>
+                    </button>
+                  </div>
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section className="m2-wrap m2-ficha" id="m2-ficha" aria-labelledby="m2-ficha-t">
-          <div className="m2-sleeve">
-            <h2 id="m2-ficha-t">Ficha</h2>
-            <p className="m2-sleeve__intro">{intro}</p>
-            <dl>
+        {/* ——— Fotografía ——— */}
+        <section className="m2-photo" id="m2-foto" aria-labelledby="m2-photo-t">
+          <div className="m2-sec-head">
+            <h2 id="m2-photo-t">Fotografía</h2>
+            <p>Proyectos personales: conciertos, retratos de artistas y una serie sobre la infancia.</p>
+          </div>
+          <ul className="m2-grid m2-grid--3">
+            {photoProjects.map((proj) => (
+              <li key={proj.id}>
+                <Folder
+                  items={proj.photos.slice(0, 4).map((ph, i) => ({ img: ph, alt: `${proj.title}, foto ${i + 1}` }))}
+                  tab={`${proj.photos.length} fotos`}
+                  tint={NEUTRAL}
+                  brand={proj.title}
+                >
+                  <span className="m2-front__name">{proj.title}</span>
+                </Folder>
+                <p className="m2-photo__note">{proj.note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ——— Sobre mí ——— */}
+        <section className="m2-about" aria-labelledby="m2-about-t">
+          <div className="m2-about__pic">
+            <Shot name="ghire-foto" alt="Ghire dibujando junto a su gato negro" />
+          </div>
+          <div>
+            <h2 id="m2-about-t">Sobre mí</h2>
+            <p className="m2-about__intro">{intro}</p>
+            <dl className="m2-facts">
               <div>
-                <dt>Nombre</dt>
-                <dd>{person.name}</dd>
+                <dt>Hago</dt>
+                <dd>{expertise.join(', ')}</dd>
               </div>
               <div>
-                <dt>Lo que hago</dt>
-                <dd>{expertise.join(', ')}.</dd>
-              </div>
-              <div>
-                <dt>Herramientas</dt>
-                <dd>
-                  <ul className="m2-tools">
-                    {tools.map((t) => (
-                      <li key={t.name}>
-                        {t.name} <span>{t.level.toLowerCase()}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-              <div>
-                <dt>Formación</dt>
-                <dd>
-                  {education.map((e) => (
-                    <p key={e.title}>
-                      {e.title}, {e.place} <span>({e.period})</span>
-                    </p>
-                  ))}
-                </dd>
-              </div>
-              <div>
-                <dt>Certificados</dt>
-                <dd>
-                  {certifications.map((c) => (
-                    <p key={c.title}>
-                      {c.title}, {c.place} <span>({c.period})</span>
-                    </p>
-                  ))}
-                </dd>
+                <dt>Uso</dt>
+                <dd>{tools.map((t) => t.name).join(', ')}</dd>
               </div>
               <div>
                 <dt>Idiomas</dt>
@@ -249,20 +154,20 @@ export default function Modelo2() {
           </div>
         </section>
 
-        <section className="m2-wrap m2-contact" id="m2-contacto" aria-labelledby="m2-contact-t">
-          <h2 id="m2-contact-t">¿Hablamos?</h2>
-          <a className="m2-contact__mail" href={`mailto:${contact.email}`}>
-            {contact.email}
-            <Circle />
-          </a>
-          <p className="m2-contact__more">
+        {/* ——— Contacto ——— */}
+        <section className="m2-contact" id="m2-contacto" aria-labelledby="m2-contact-t">
+          <h2 id="m2-contact-t">¿Armamos la próxima carpeta?</h2>
+          <div className="m2-contact__links">
+            <a className="m2-btn" href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
             <a href={contact.whatsapp} target="_blank" rel="noreferrer">
               WhatsApp {contact.phone}
             </a>
             <a href={contact.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
-          </p>
+          </div>
         </section>
       </main>
 
@@ -270,6 +175,59 @@ export default function Modelo2() {
         <span>{person.name}, 2026</span>
         <a href="#m2-top">Volver arriba</a>
       </footer>
+
+      {/* ——— Ficha del proyecto ——— */}
+      <dialog
+        ref={dialog}
+        className="m2-dialog"
+        aria-labelledby="m2-dialog-t"
+        onClose={() => setOpen(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close() // clic fuera de la ficha
+        }}
+      >
+        {open && (
+          <div className="m2-dialog__body" style={{ ['--accent' as string]: open.brand.accent }}>
+            <button type="button" className="m2-dialog__close" onClick={() => dialog.current?.close()}>
+              Cerrar
+            </button>
+            <p className="m2-kicker">
+              {open.where} · {open.mode} · {year(open)}
+            </p>
+            <h2 id="m2-dialog-t">{open.company}</h2>
+            <ul className="m2-dialog__roles">
+              {open.roles.map((r) => (
+                <li key={r.title}>
+                  {r.title} <span>{r.period}</span>
+                </li>
+              ))}
+            </ul>
+            <ul className="m2-dialog__points">
+              {open.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            {open.results.length > 0 && (
+              <dl className="m2-dialog__results">
+                {open.results.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.value}</dt>
+                    <dd>{r.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div className="m2-dialog__pieces" data-gallery>
+              {open.pieces.map((p) => (
+                <figure key={p.img} style={{ background: open.brand.ground }}>
+                  <Shot name={p.img} alt={p.alt} />
+                  <figcaption>{p.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+      </dialog>
     </div>
   )
 }
