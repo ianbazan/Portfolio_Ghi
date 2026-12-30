@@ -1,6 +1,6 @@
 // Carpeta transparente con piezas (flyers, posts, fotos) asomando por arriba.
 // Al pasar el cursor por una pieza, sube un poco más fuera de la carpeta.
-// La usan los modelos 2 y 3; cada uno le da su propio tamaño y estilo con una clase.
+// La página le da su propio tamaño y estilo con una clase.
 import type { CSSProperties, ReactNode } from 'react'
 import { hasShot } from './images'
 import { Shot } from './Shot'

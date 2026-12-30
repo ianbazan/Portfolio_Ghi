@@ -1,11 +1,11 @@
-// Modelo 2 · Carpetas
+// Portafolio · Carpetas
 // Fondo negro y un archivo de carpetas transparentes: una por marca, con sus piezas asomando.
 // Al hacer clic en una carpeta se abre la ficha del proyecto con todas las piezas.
 import { useRef, useState } from 'react'
-import { Folder, type FolderItem, type Tint } from '../components/Folder'
-import { Shot } from '../components/Shot'
-import { contact, expertise, intro, jobs, languages, person, photoProjects, tools, type Job } from '../data'
-import './modelo2.css'
+import { Folder, type FolderItem, type Tint } from './components/Folder'
+import { Shot } from './components/Shot'
+import { contact, expertise, intro, jobs, languages, person, photoProjects, tools, type Job } from './data'
+import './portfolio.css'
 
 const NEUTRAL: Tint = { ground: '#2a2a2a', ink: '#f2f2f2', accent: '#8a8a8a' }
 
@@ -21,7 +21,7 @@ function year(job: Job) {
   return a === b ? a : `${a} – ${b}`
 }
 
-export default function Modelo2() {
+export default function Portfolio() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState<Job | null>(null)
 
@@ -67,7 +67,10 @@ export default function Modelo2() {
           </div>
           <Folder className="m2-hero__folder" items={HERO_ITEMS} tab="Selección 2024 – 2026" tint={NEUTRAL} brand="Ghire Gago">
             <p className="m2-front__big">6 marcas · 3 países</p>
-            <p className="m2-front__small">Pasa el cursor por las piezas</p>
+            <p className="m2-front__small">
+              <span className="m2-hint--mouse">Pasa el cursor por las piezas</span>
+              <span className="m2-hint--touch">Toca una pieza para verla</span>
+            </p>
           </Folder>
         </section>
 

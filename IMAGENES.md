@@ -2,7 +2,7 @@
 
 Hola Ghi: estas son las 39 imágenes que necesita la página. Cada una tiene que llevar **exactamente** el
 nombre de la lista (en minúsculas, con guion y sin espacios). Apenas se copian a `src/assets/work/`,
-aparecen solas en los tres modelos.
+aparecen solas en la página.
 
 ## Formato
 
