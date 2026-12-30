@@ -1,5 +1,5 @@
 // Visor de imágenes: al tocar cualquier imagen del portafolio, se abre sola en pantalla.
-// Escucha los clics en toda la página, así sirve para los tres modelos sin tocar cada imagen.
+// Escucha los clics en toda la página, así sirve para todas las imágenes sin tocar cada una.
 // Las imágenes de un mismo grupo (el elemento más cercano con data-gallery) se recorren con flechas.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './lightbox.css'
@@ -21,7 +21,7 @@ export function Lightbox() {
   )
 
   // Clic en una imagen: se abre el visor. Va en fase de captura para adelantarse a otros
-  // clics (por ejemplo, la carpeta del modelo 2 que abre la ficha del proyecto).
+  // clics (por ejemplo, la carpeta que abre la ficha del proyecto).
   useEffect(() => {
     function onClick(e: MouseEvent) {
       const img = (e.target as Element | null)?.closest?.('img.shot') as HTMLImageElement | null
