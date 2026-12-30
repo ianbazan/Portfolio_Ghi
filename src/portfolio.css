@@ -1,5 +1,5 @@
 /* ————————————————————————————————————————————
-   Modelo 2 · Carpetas
+   Portafolio · Carpetas
    Negro, blanco y plástico transparente. El color lo ponen las piezas de cada marca.
    ———————————————————————————————————————————— */
 
@@ -241,16 +241,6 @@
   overflow: hidden;
   border-radius: 12px;
 }
-.m2 .shot--empty {
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 7px, rgb(255 255 255 / 0.08) 7px 8px),
-    #1a1a1a;
-}
-.m2 .shot__file {
-  background: #000;
-  color: var(--fg);
-  border-color: var(--line);
-}
 .m2-about h2 {
   font-size: clamp(2rem, 4.5vw, 3.6rem);
   font-weight: 800;
@@ -342,6 +332,10 @@
   position: relative;
   padding: clamp(1.5rem, 4vw, 3rem);
 }
+/* El texto superior de la ficha deja sitio al botón "Cerrar" */
+.m2-dialog__body > .m2-kicker {
+  padding-right: 6.5rem;
+}
 .m2-dialog__close {
   position: absolute;
   top: 1rem;
@@ -432,6 +426,19 @@
   from {
     opacity: 0;
     transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* Indicación de la portada: con mouse "pasa el cursor", en pantallas táctiles "toca" */
+.m2-hint--touch {
+  display: none;
+}
+@media (hover: none) {
+  .m2-hint--mouse {
+    display: none;
+  }
+  .m2-hint--touch {
+    display: inline;
   }
 }
 

@@ -13,8 +13,9 @@ npm run build    # versión final en dist/
 ## Dónde está cada cosa
 
 - `src/data.ts`: todos los textos (experiencias, proyectos de fotografía, herramientas, contacto).
-- `src/App.tsx`: estructura de la página.
-- `src/index.css`: estilos.
+- `src/Portfolio.tsx` y `src/portfolio.css`: la página (portada, archivo de carpetas, fotografía, contacto).
+- `src/components/`: la carpeta transparente, el visor de imágenes y el cursor.
+- `src/index.css`: estilos base.
 - `src/assets/work/`: imágenes de los trabajos.
 
 ## Imágenes
